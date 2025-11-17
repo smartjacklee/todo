@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LALA - TODO 앱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <span class="logo-l">L</span>
+                    <span class="logo-a1">A</span>
+                    <span class="logo-l2">L</span>
+                    <span class="logo-a2">A</span>
+                </div>
+            </div>
+            <button class="settings-btn" id="settingsBtn" title="환경설정">
+                ⚙️
+            </button>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="todoInput" placeholder="할 일을 입력하세요..." maxlength="100">
+                    <input type="date" id="todoDate" class="date-input" title="날짜 선택">
+                </div>
+                <button id="addBtn" class="add-btn">추가</button>
+            </div>
+
+            <div class="todo-list" id="todoList">
+                <!-- 할 일 항목들이 여기에 동적으로 추가됩니다 -->
+            </div>
+
+            <!-- 검색 및 일괄 삭제 섹션 -->
+            <div class="bottom-section">
+                <div class="search-section">
+                    <input type="text" id="searchInput" placeholder="🔍 할 일 검색..." maxlength="100">
+                    <button id="clearSearch" class="clear-search-btn" title="검색 초기화">✕</button>
+                </div>
+                <div class="batch-actions">
+                    <label class="select-all-label">
+                        <input type="checkbox" id="selectAllCheckbox">
+                        <span>전체 선택</span>
+                    </label>
+                    <button id="batchDeleteBtn" class="batch-delete-btn" disabled>선택 항목 삭제</button>
+                </div>
+                <div class="game-section">
+                    <button id="gameBtn" class="game-btn">🎮 게임하기</button>
+                    <button id="emailBtn" class="email-btn">📧 이메일 보내기</button>
+                    <button id="excelBtn" class="excel-btn">📊 Excel 저장</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 환경설정 모달 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>환경설정</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="appNameInput">앱 이름:</label>
+                    <input type="text" id="appNameInput" maxlength="20">
+                    <button id="saveAppName" class="save-btn">저장</button>
+                </div>
+                <div class="setting-item" style="margin-top: 20px;">
+                    <label for="themeSelect">화면 테마:</label>
+                    <select id="themeSelect" class="theme-select">
+                        <option value="spring">🌸 봄</option>
+                        <option value="summer">☀️ 여름</option>
+                        <option value="autumn">🍂 가을</option>
+                        <option value="winter">❄️ 겨울</option>
+                    </select>
+                    <button id="saveTheme" class="save-btn">적용</button>
+                </div>
+                <div class="setting-item" style="margin-top: 20px;">
+                    <label for="emailjsServiceId">EmailJS Service ID:</label>
+                    <input type="text" id="emailjsServiceId" placeholder="service_xxxxx">
+                    <label for="emailjsTemplateId" style="margin-top: 10px;">EmailJS Template ID:</label>
+                    <input type="text" id="emailjsTemplateId" placeholder="template_xxxxx">
+                    <label for="emailjsPublicKey" style="margin-top: 10px;">EmailJS Public Key:</label>
+                    <input type="text" id="emailjsPublicKey" placeholder="xxxxxxxxxxxxx">
+                    <button id="saveEmailjsConfig" class="save-btn">저장</button>
+                    <div style="margin-top: 10px; font-size: 12px; color: #666;">
+                        <p>EmailJS는 무료 이메일 서비스입니다.</p>
+                        <p><a href="https://www.emailjs.com/" target="_blank">EmailJS 가입하기</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TODO 수정 모달 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>할 일 수정</h2>
+                <button class="close-btn" id="closeEditModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="editTodoInput">할 일:</label>
+                    <input type="text" id="editTodoInput" maxlength="100">
+                    <label for="editTodoDate" style="margin-top: 10px;">날짜:</label>
+                    <input type="date" id="editTodoDate" class="date-input">
+                    <button id="saveEditBtn" class="save-btn">저장</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 테트리스 게임 모달 -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content game-modal-content">
+            <div class="modal-header">
+                <h2>🎮 테트리스</h2>
+                <button class="close-btn" id="closeGameModal">&times;</button>
+            </div>
+            <div class="modal-body game-modal-body">
+                <div id="tetris-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 이메일 보내기 모달 -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📧 이메일 보내기</h2>
+                <button class="close-btn" id="closeEmailModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="senderEmailInput">보내는 사람 이메일:</label>
+                    <input type="email" id="senderEmailInput" placeholder="your@email.com" required>
+                    <label for="emailInput" style="margin-top: 10px;">받는 사람 이메일:</label>
+                    <input type="email" id="emailInput" placeholder="recipient@email.com" required>
+                    <label for="emailSubjectInput" style="margin-top: 10px;">제목:</label>
+                    <input type="text" id="emailSubjectInput" placeholder="TODO 리스트" value="TODO 리스트">
+                    <div class="email-info">
+                        <p>📋 TODO 리스트가 Excel 파일로 변환되어 이메일로 직접 전송됩니다.</p>
+                        <p>⚠️ EmailJS 서비스 키가 필요합니다. 설정에서 입력해주세요.</p>
+                    </div>
+                    <div class="email-buttons">
+                        <button id="sendEmailBtn" class="save-btn email-send-btn">📧 이메일 보내기</button>
+                    </div>
+                    <div id="emailStatus" class="email-status" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SQL.js 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+    <!-- SheetJS 라이브러리 (Excel 파일 생성용) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- EmailJS 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="app.js"></script>
+    <script src="tetris.js"></script>
+</body>
+</html>
+

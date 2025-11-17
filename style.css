@@ -1,0 +1,1085 @@
+:root {
+    /* 기본 테마 (봄) */
+    --primary-gradient: linear-gradient(135deg, #a8e6cf 0%, #ffd3b6 100%);
+    --primary-color: #a8e6cf;
+    --secondary-color: #ffd3b6;
+    --accent-color: #ffaaa5;
+    --header-gradient: linear-gradient(135deg, #a8e6cf 0%, #ffd3b6 100%);
+    --button-gradient: linear-gradient(135deg, #a8e6cf 0%, #ffd3b6 100%);
+    --game-btn-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --email-btn-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --excel-btn-gradient: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    --game-btn-shadow: rgba(245, 87, 108, 0.3);
+    --email-btn-shadow: rgba(79, 172, 254, 0.3);
+    --excel-btn-shadow: rgba(40, 167, 69, 0.3);
+    --text-color: #2d5016;
+    --bg-color: #f0f8f4;
+    --card-bg: #ffffff;
+    --border-color: #a8e6cf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-color);
+    transition: background 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: background 0.5s ease;
+    width: 100%;
+}
+
+header {
+    background: var(--header-gradient);
+    padding: 30px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    transition: background 0.5s ease;
+}
+
+.logo-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    gap: 5px;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    animation: bounce 2s infinite;
+}
+
+.logo-l {
+    animation-delay: 0s;
+}
+
+.logo-a1 {
+    animation-delay: 0.1s;
+    color: #ffd700;
+}
+
+.logo-l2 {
+    animation-delay: 0.2s;
+}
+
+.logo-a2 {
+    animation-delay: 0.3s;
+    color: #ffd700;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.settings-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+main {
+    padding: 30px 20px;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    align-items: stretch;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.date-input {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.date-input:focus {
+    border-color: var(--primary-color);
+    transition: border-color 0.5s ease;
+}
+
+#todoInput {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#todoInput:focus {
+    border-color: var(--primary-color);
+    transition: border-color 0.5s ease;
+}
+
+.add-btn {
+    padding: 15px 30px;
+    background: var(--button-gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease, background 0.5s ease, border-color 0.5s ease;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.todo-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    transition: accent-color 0.5s ease;
+}
+
+.todo-text-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.todo-text {
+    font-size: 16px;
+    word-break: break-word;
+}
+
+.todo-date {
+    font-size: 12px;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.todo-date.today {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.todo-date.overdue {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.delete-btn {
+    padding: 8px 15px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+    transform: scale(1.05);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+    font-size: 18px;
+}
+
+/* 하단 섹션 (검색 및 일괄 삭제) */
+.bottom-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#searchInput:focus {
+    border-color: var(--primary-color);
+    transition: border-color 0.5s ease;
+}
+
+.clear-search-btn {
+    padding: 12px 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    min-width: 50px;
+}
+
+.clear-search-btn:hover {
+    background: #5a6268;
+}
+
+.batch-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.select-all-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    user-select: none;
+}
+
+.select-all-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.batch-delete-btn {
+    padding: 12px 24px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.batch-delete-btn:hover:not(:disabled) {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.batch-delete-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.todo-item .select-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.todo-item .button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    padding: 8px 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+.game-section {
+    margin-top: 20px;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.game-btn, .email-btn {
+    padding: 15px 40px;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.game-btn {
+    background: var(--game-btn-gradient);
+    box-shadow: 0 4px 15px var(--game-btn-shadow);
+    transition: all 0.3s ease, background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.game-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--game-btn-shadow);
+}
+
+.game-btn:active {
+    transform: translateY(-1px);
+}
+
+.email-btn {
+    background: var(--email-btn-gradient);
+    box-shadow: 0 4px 15px var(--email-btn-shadow);
+    transition: all 0.3s ease, background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.email-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--email-btn-shadow);
+}
+
+.email-btn:active {
+    transform: translateY(-1px);
+}
+
+.excel-btn {
+    padding: 15px 40px;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease, background 0.5s ease, box-shadow 0.5s ease;
+    min-width: 180px;
+    background: var(--excel-btn-gradient);
+    box-shadow: 0 4px 15px var(--excel-btn-shadow);
+}
+
+.excel-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--excel-btn-shadow);
+}
+
+.excel-btn:active {
+    transform: translateY(-1px);
+}
+
+.game-modal-content {
+    max-width: 600px;
+    width: 95%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background: #1a1a2e;
+    border-radius: 0 0 15px 15px;
+    max-height: calc(90vh - 80px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#tetris-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+#tetris-canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    max-height: calc(90vh - 150px);
+}
+
+.email-info {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #4facfe;
+}
+
+.email-info p {
+    margin: 8px 0;
+    color: #495057;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.email-status {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.email-status.loading {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+}
+
+.email-status.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #28a745;
+}
+
+.email-status.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #dc3545;
+}
+
+.email-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.email-buttons .save-btn {
+    flex: 1;
+    min-width: 150px;
+}
+
+.email-send-btn {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* 모달 스타일 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    animation: slideUp 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.2s ease;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-item label {
+    font-weight: bold;
+    color: #333;
+}
+
+.setting-item input {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.setting-item input:focus {
+    border-color: var(--primary-color);
+    transition: border-color 0.5s ease;
+}
+
+.save-btn {
+    padding: 12px;
+    background: var(--button-gradient);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.5s ease;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+}
+
+.theme-select {
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.5s ease;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    flex: 1;
+}
+
+.theme-select:focus {
+    border-color: var(--primary-color);
+}
+
+/* 반응형 디자인 */
+
+/* 큰 화면 (1025px 이상) */
+@media (min-width: 1025px) {
+    .container {
+        max-width: 700px;
+    }
+    
+    main {
+        padding: 40px 30px;
+    }
+}
+
+/* 중간 화면 (769px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .container {
+        max-width: 650px;
+    }
+}
+
+/* 태블릿 (481px - 768px) */
+@media (max-width: 768px) and (min-width: 481px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        max-width: 100%;
+    }
+    
+    header {
+        padding: 25px 20px;
+    }
+    
+    .logo {
+        font-size: 42px;
+    }
+    
+    main {
+        padding: 25px 20px;
+    }
+    
+    .input-section {
+        gap: 12px;
+    }
+    
+    .todo-item {
+        padding: 12px;
+    }
+    
+    .modal-content {
+        width: 85%;
+        max-width: 500px;
+    }
+    
+    .game-modal-content {
+        max-width: 90%;
+    }
+    
+    .bottom-section {
+        margin-top: 25px;
+    }
+    
+    .batch-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .game-section {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .game-btn, .email-btn, .excel-btn {
+        flex: 1;
+        min-width: 150px;
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+}
+
+/* 모바일 (480px 이하) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        max-width: 100%;
+        border-radius: 15px;
+    }
+    
+    header {
+        padding: 20px 15px;
+        flex-wrap: wrap;
+    }
+    
+    .logo {
+        font-size: 32px;
+    }
+    
+    .settings-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    main {
+        padding: 20px 15px;
+    }
+    
+    .input-section {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .input-group {
+        width: 100%;
+    }
+    
+    #todoInput {
+        font-size: 16px;
+        padding: 12px;
+    }
+    
+    .date-input {
+        font-size: 14px;
+        padding: 10px;
+    }
+    
+    .add-btn {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+    
+    .todo-list {
+        gap: 10px;
+    }
+    
+    .todo-item {
+        padding: 12px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .todo-text {
+        font-size: 15px;
+    }
+    
+    .todo-date {
+        font-size: 11px;
+    }
+    
+    .delete-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    
+    .bottom-section {
+        margin-top: 20px;
+        padding-top: 15px;
+    }
+    
+    .search-section {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    #searchInput {
+        width: 100%;
+        font-size: 15px;
+        padding: 10px;
+    }
+    
+    .clear-search-btn {
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .batch-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    .select-all-label {
+        font-size: 15px;
+    }
+    
+    .batch-delete-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    .game-section {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    .game-btn, .email-btn, .excel-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        min-width: auto;
+    }
+    
+    /* 모달 스타일 */
+    .modal-content {
+        width: 95%;
+        max-width: 100%;
+        margin: 10px;
+        border-radius: 12px;
+    }
+    
+    .game-modal-content {
+        width: 95%;
+        max-width: 100%;
+    }
+    
+    .modal-header {
+        padding: 15px;
+    }
+    
+    .modal-header h2 {
+        font-size: 18px;
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
+    
+    .setting-item {
+        margin-bottom: 15px;
+    }
+    
+    .setting-item label {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    
+    .setting-item input,
+    .setting-item select {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    .save-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+    
+    .theme-select {
+        width: 100%;
+    }
+    
+    .email-info {
+        padding: 12px;
+        font-size: 12px;
+    }
+    
+    .email-info p {
+        margin: 6px 0;
+        font-size: 12px;
+    }
+    
+    .email-buttons {
+        flex-direction: column;
+    }
+    
+    .email-buttons .save-btn {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .email-status {
+        font-size: 13px;
+        padding: 10px;
+    }
+    
+    /* 테트리스 게임 */
+    .game-modal-content {
+        max-height: 95vh;
+        width: 98%;
+    }
+    
+    .game-modal-body {
+        padding: 15px;
+        max-height: calc(95vh - 70px);
+    }
+    
+    #tetris-container {
+        width: 100%;
+        max-height: calc(95vh - 120px);
+    }
+    
+    #tetris-canvas {
+        max-height: calc(95vh - 150px);
+    }
+    
+    #tetris-score {
+        font-size: 14px;
+        padding: 8px;
+    }
+    
+    #tetris-controls {
+        font-size: 11px;
+        padding: 8px;
+    }
+    
+    /* TODO 수정 모달 */
+    #editModal .modal-content {
+        width: 95%;
+    }
+    
+    #editTodoInput {
+        font-size: 15px;
+        padding: 12px;
+    }
+    
+    #editTodoDate {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+/* 매우 작은 화면 (360px 이하) */
+@media (max-width: 360px) {
+    body {
+        padding: 5px;
+    }
+    
+    .logo {
+        font-size: 28px;
+    }
+    
+    header {
+        padding: 15px 10px;
+    }
+    
+    main {
+        padding: 15px 10px;
+    }
+    
+    .todo-item {
+        padding: 10px;
+    }
+    
+    .modal-content {
+        width: 98%;
+        margin: 5px;
+    }
+}
+
